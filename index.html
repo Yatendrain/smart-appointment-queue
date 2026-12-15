@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Appointment & Queue Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">SA</div>
+    <div>
+      <h1>Smart Appointment</h1>
+      <p>Booking & Queue Management</p>
+    </div>
+    <span class="live-pill">● System online</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">WELCOME</p>
+        <h2>Appointments, made simple.</h2>
+        <p class="muted">Book your visit, receive a token, and check your queue status anytime.</p>
+      </div>
+      <div class="hero-icon">✓</div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="customer">Customer</button>
+      <button class="tab" data-tab="admin">Admin dashboard</button>
+    </nav>
+
+    <section id="customerPanel" class="panel">
+      <div class="two-col">
+        <article class="card">
+          <div class="section-heading">
+            <div><p class="eyebrow">NEW BOOKING</p><h3>Book an appointment</h3></div>
+            <span class="step">01</span>
+          </div>
+          <form id="bookingForm">
+            <label>Full name<input name="name" required maxlength="70" placeholder="Enter your name"></label>
+            <label>Mobile number<input name="phone" required inputmode="tel" maxlength="15" placeholder="10-digit mobile number"></label>
+            <div class="form-row">
+              <label>Appointment date<input name="date" type="date" required></label>
+              <label>Preferred time<input name="time" type="time" required></label>
+            </div>
+            <label>Service
+              <select name="service" required>
+                <option value="">Select a service</option>
+                <option>General Consultation</option>
+                <option>Follow-up</option>
+                <option>Document / Service Assistance</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <button class="primary-btn" type="submit">Book appointment <span>→</span></button>
+            <p id="bookingMessage" class="message" role="status"></p>
+          </form>
+          <div id="bookingResult" class="result-card hidden"></div>
+        </article>
+
+        <article class="card lookup-card">
+          <div class="section-heading">
+            <div><p class="eyebrow">TRACK YOUR VISIT</p><h3>Check token status</h3></div>
+            <span class="step">02</span>
+          </div>
+          <p class="muted small">Enter the token you received and the same phone number used for booking.</p>
+          <form id="lookupForm">
+            <label>Token number<input name="token" required placeholder="Example: AT-20261214-001"></label>
+            <label>Mobile number<input name="phone" required inputmode="tel" placeholder="Your booking phone number"></label>
+            <button class="secondary-btn" type="submit">Check status</button>
+            <p id="lookupMessage" class="message" role="status"></p>
+          </form>
+          <div id="lookupResult" class="result-card hidden"></div>
+          <div class="status-guide">
+            <p><span class="dot waiting"></span> Waiting</p>
+            <p><span class="dot serving"></span> Serving</p>
+            <p><span class="dot completed"></span> Completed</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="panel hidden">
+      <article class="card">
+        <div class="section-heading">
+          <div><p class="eyebrow">CONTROL CENTER</p><h3>Admin dashboard</h3></div>
+          <span class="step">ADMIN</span>
+        </div>
+        <form id="adminLoginForm" class="login-row">
+          <label>Admin password<input id="adminPassword" type="password" required placeholder="Enter admin password"></label>
+          <button class="primary-btn compact" type="submit">Login</button>
+        </form>
+        <p id="adminMessage" class="message" role="status"></p>
+        <div id="adminContent" class="hidden">
+          <div class="toolbar">
+            <label>Filter by date<input id="adminDate" type="date"></label>
+            <button id="refreshBtn" class="secondary-btn compact" type="button">Refresh</button>
+          </div>
+          <div class="stats">
+            <div class="stat"><span>Total</span><strong id="totalCount">0</strong></div>
+            <div class="stat"><span>Waiting</span><strong id="waitingCount">0</strong></div>
+            <div class="stat"><span>Serving</span><strong id="servingCount">0</strong></div>
+            <div class="stat"><span>Completed</span><strong id="completedCount">0</strong></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Token</th><th>Customer</th><th>Phone</th><th>Date & time</th><th>Service</th><th>Status</th><th>Update</th></tr></thead>
+              <tbody id="appointmentsBody"><tr><td colspan="7" class="empty">No appointments loaded.</td></tr></tbody>
+            </table>
+          </div>
+          <p class="footnote">Changes made here are visible to customers when they check their token again.</p>
+        </div>
+      </article>
+    </section>
+    <footer>Smart Appointment & Queue Management <span>•</span> Local project</footer>
+  </main>
+  <script src="index.js"></script>
+</body>
+</html>
