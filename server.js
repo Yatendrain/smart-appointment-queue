@@ -134,6 +134,6 @@ app.patch("/api/admin/appointments/:id", requireAdmin, (req, res) => {
   res.json({ message: "Status updated.", appointment: item });
 });
 
-app.listen(PORT, () => {
-  console.log(`Smart Appointment System running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Smart Appointment System running on port ${PORT}`);
 });
