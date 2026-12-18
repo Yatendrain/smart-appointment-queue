@@ -78,14 +78,13 @@ function showAppointment(element, appointment) {
 // =================================
 // 1. CUSTOMER BOOKING FORM
 // =================================
-
 $("#bookingForm").addEventListener("submit", async event => {
   event.preventDefault();
 
+  // Form ko await se pehle capture karo
   const bookingForm = event.currentTarget;
 
   const form = new FormData(bookingForm);
-
   const payload = Object.fromEntries(form.entries());
 
   $("#bookingResult").classList.add("hidden");
@@ -110,23 +109,17 @@ $("#bookingForm").addEventListener("submit", async event => {
       throw new Error(data.message || "Booking failed.");
     }
 
-    showMessage(
-      $("#bookingMessage"),
-      data.message || "Appointment booked successfully."
-    );
+    showMessage($("#bookingMessage"), data.message);
 
     showAppointment(
       $("#bookingResult"),
       data.appointment
     );
 
-    // RESET FORM AFTER SUCCESS
+    // Reset the captured form
     bookingForm.reset();
 
-    // KEEP MINIMUM DATE
-    if (dateInput) {
-      dateInput.min = localToday;
-    }
+    $('input[name="date"]').min = localToday;
 
   } catch (error) {
     showMessage(
